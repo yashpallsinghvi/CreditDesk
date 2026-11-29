@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0f1b2d;
+  --color-teal: #0e5c73;
+  --color-teal-dark: #0a4657;
+  --color-teal-light: #e3f0f3;
+  --color-page: #f6f7f9;
+  --color-line: #e3e6eb;
+  --color-muted: #5b6676;
+  --radius-card: 16px;
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-navy);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .card {
+    @apply rounded-[16px] border border-line bg-white;
+  }
+  .btn-primary {
+    @apply btn bg-teal text-white hover:bg-teal-dark;
+  }
+  .btn-secondary {
+    @apply btn border border-teal bg-white text-teal hover:bg-teal-light;
+  }
+  .btn-ghost {
+    @apply btn text-navy hover:bg-page;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-navy;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-muted/70 focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .prose-legal h2 {
+    @apply mt-8 mb-2 text-xl font-semibold;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply mb-3 leading-7 text-navy/90;
+  }
+  .prose-legal ul {
+    @apply list-disc pl-6;
+  }
+}
