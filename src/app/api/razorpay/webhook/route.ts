@@ -11,6 +11,14 @@ export async function POST(request: Request) {
   const raw = await request.text();
   const signature = request.headers.get("x-razorpay-signature") ?? "";
 
+  if (!process.env.RAZORPAY_WEBHOOK_SECRET?.trim()) {
+    console.error("RAZORPAY_WEBHOOK_SECRET is not set on this server.");
+    return NextResponse.json(
+      { error: "Webhook not configured: RAZORPAY_WEBHOOK_SECRET is missing on the server." },
+      { status: 500 },
+    );
+  }
+
   if (!signature || !verifyWebhookSignature(raw, signature)) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
